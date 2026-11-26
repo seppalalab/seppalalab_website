@@ -23,4 +23,14 @@ sections:
         {{< collaborators >}}
     design:
       columns: '1'
+
+  - block: markdown
+    content:
+      title: Research Infrastructure
+      text: |
+        <p style="text-align:center; font-size:1.05rem; color:#555; margin-bottom:2rem;">We acknowledge CSC – IT Center for Science, Finland, for computational resources.</p>
+
+        {{< infrastructure >}}
+    design:
+      columns: '1'
 ---

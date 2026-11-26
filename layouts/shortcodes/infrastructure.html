@@ -1,0 +1,12 @@
+<div class="row justify-content-center">
+  {{ range site.Data.infrastructure }}
+  <div class="col-6 col-md-3 mb-4 d-flex">
+    <div class="funder-card w-100">
+      {{ if and .logo (fileExists (printf "static/infrastructure/%s" .logo)) }}
+      <img src="/infrastructure/{{ .logo }}" alt="{{ .name }}">
+      {{ end }}
+      <a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+    </div>
+  </div>
+  {{ end }}
+</div>

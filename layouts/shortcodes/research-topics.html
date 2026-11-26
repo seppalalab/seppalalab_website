@@ -1,11 +1,14 @@
 {{ range site.Data.research_topics }}
 <div class="research-card">
   <div class="research-card-body">
-    {{ if .image }}
-      <div class="research-card-image">
-        <img src="{{ (resources.Get (printf "media/%s" .image)).RelPermalink }}" alt="{{ .title }}">
+    {{ $img := "" }}
+    {{ with .image }}{{ $img = resources.Get (printf "media/%s" .) }}{{ end }}
+    {{ if $img }}
+      <div class="research-card-image has-image">
+        <img src="{{ $img.RelPermalink }}" alt="{{ .title }}">
       </div>
     {{ else }}
+      {{ with .image }}{{ warnf "research-topics: image %q not found in assets/media/" . }}{{ end }}
       <div class="research-card-image">Image placeholder</div>
     {{ end }}
     <div class="research-card-text">

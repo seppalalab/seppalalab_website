@@ -1,0 +1,8 @@
+# Research infrastructure shown on /research/funding/ (third section).
+# Add a logo (PNG or JPEG) to static/infrastructure/ matching the `logo:` filename below.
+# If the logo file is missing, the card shows the name only.
+# Order here = display order on the page.
+
+- name: CSC – IT Center for Science
+  url: https://csc.fi/en/
+  logo: csc.jpeg

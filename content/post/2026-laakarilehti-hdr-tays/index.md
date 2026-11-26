@@ -31,3 +31,8 @@ Professor Toni Seppälä hopes that, in the future, the treatment could also ben
 Source: Ervasti, A-E. *Uusi peräsuolisyövän hoito alkoi Taysissa – osa potilaista voisi tulevaisuudessa välttyä leikkaukselta.* Suomen Lääkärilehti 2026;81:e49327.
 
 [Read the full article at Lääkärilehti](https://www.laakarilehti.fi/kliininen-tyo/uusi-perasuolisyovan-hoito-alkoi-taysissa-osa-potilaista-voisi-tulevaisuudessa-valttya-leikkaukselta/) or [from a PDF](article.pdf)
+
+### Related articles
+
+- Tampere University press release: [Novel radiotherapy may save increasingly many rectal cancer patients from surgery and stoma](https://www.tuni.fi/en/tau/news-and-events/novel-radiotherapy-may-save-increasingly-many-rectal-cancer-patients-surgery) (in Finnish: [Uusi syöpähoito käyttöön Tampereella](https://www.tuni.fi/fi/tau/ajankohtaista/uusi-syopahoito-kayttoon-tampereella-tavoitteena-etta-yha-useampi))
+- Yle: [Peräsuolisyöpää hoidetaan Tampereella aivan uudella keinolla – sädeannos suoraan kasvaimeen voi säästää suolen](https://yle.fi/a/74-20245881)

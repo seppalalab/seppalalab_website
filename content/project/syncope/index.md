@@ -13,7 +13,11 @@ draft: false
 
 external_link: ''
 
-links: []
+links:
+  - icon: globe
+    icon_pack: fas
+    name: ClinicalTrials.gov
+    url: 'https://clinicaltrials.gov/study/NCT04842006'
 
 share: false
 
@@ -33,3 +37,7 @@ The primary objective is to determine whether this strategy improves recurrence-
 
 - **Duration:** 10 years
 - **Role:** Coordinating PI
+
+---
+
+**Trial registration:** [NCT04842006 at ClinicalTrials.gov](https://clinicaltrials.gov/study/NCT04842006)

@@ -3,7 +3,7 @@
 # Leave image blank to show a placeholder
 
 - title: Selecting Right Patients at the Right Time
-  image: ""
+  image: "ctdna-workflow.svg"
   text: >
     Our research group leverages state-of-the-art circulating cell-free DNA technologies,
     along with germline and tumor genomics, to identify patients at the highest risk of
@@ -12,7 +12,7 @@
     cancers under surveillance, to better predict their future risk.
 
 - title: Profiling Tumors and Predicting Response
-  image: ""
+  image: "organoids.png"
   text: >
     Patient-derived organoids provide a powerful platform for creating personalized 3D
     models of individual tumors, enabling detailed molecular profiling and ex vivo
@@ -23,7 +23,7 @@
     models enables high-quality molecular characterization and improved sequencing accuracy.
 
 - title: From Discovery to Impact
-  image: ""
+  image: "discovery-to-impact.svg"
   text: >
     Through comprehensive profiling — including whole-exome sequencing, bulk and
     single-cell transcriptomics, and spatial immuno-omics — we identify key molecular

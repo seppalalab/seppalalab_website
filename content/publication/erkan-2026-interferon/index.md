@@ -39,12 +39,12 @@ publication_types: ['2']
 publication: '*Oncogene*'
 publication_short: ''
 
-abstract: 'We used patient-derived tumor organoids to study the molecular factors underlying heterogeneous chemotherapy responses in colorectal cancers. We identified an epithelial interferon-stimulated gene (ISG) program, linked to high JAK–STAT signaling, that was associated with reduced sensitivity to standard-of-care chemotherapy. JAK–STAT signaling was further modulated by neoadjuvant chemotherapy, with EPSTI1 emerging as a key effector. Loss-of-function experiments demonstrated that EPSTI1 depletion reduced cancer-cell viability and increased chemotherapy sensitivity. These findings nominate the JAK–STAT–EPSTI1 axis as a potential therapeutic target and demonstrate the value of patient-derived tumor organoids for uncovering tumor-intrinsic mechanisms that shape treatment response in colorectal cancer'
+abstract: 'Colorectal cancers respond very differently to chemotherapy, and doctors cannot yet predict who will benefit. Researchers grew miniature tumours, called organoids, from patients'' own cancer cells and tested how they responded to standard chemotherapy. Tumours with an overactive set of alarm genes, which cells normally use to fight viruses, were harder to treat, and one gene in this set, EPSTI1, stood out. Switching off EPSTI1 weakened the cancer cells and made chemotherapy work better, pointing to a possible new drug target.'
 
 featured: true
 
 doi: '10.1038/s41388-026-03957-9'
-url_pdf: ''
+url_pdf: 'publication/erkan-2026-interferon/paper.pdf'
 url_code: ''
 url_dataset: ''
 
