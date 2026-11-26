@@ -14,9 +14,11 @@ This script:
 """
 
 import os
+import re
 import subprocess
 import sys
 import time
+from datetime import datetime
 from Bio import Entrez, Medline
 
 # ── Configuration ──────────────────────────────────────────────────────────────
@@ -85,19 +87,85 @@ def author_list(record):
     return [a.replace(",", "").strip() for a in authors]
 
 
-def create_hugo_publication(record, output_dir):
+def get_doi(record):
+    """Return the DOI from a PubMed record ('' if none).
+
+    The DOI is taken from the AID/LID fields marked '[doi]'. Other identifiers
+    (e.g. publisher item IDs like 'S2667-...[pii]') are ignored.
+    """
+    for field in ("AID", "LID"):
+        values = record.get(field, [])
+        if isinstance(values, str):
+            values = [values]
+        for v in values:
+            if v.strip().endswith("[doi]"):
+                return v.replace("[doi]", "").strip()
+    return ""
+
+
+def normalize_doi(doi):
+    """Lowercase DOI without any 'https://doi.org/' or 'doi:' prefix."""
+    doi = (doi or "").strip().lower()
+    doi = re.sub(r"^(https?://(dx\.)?doi\.org/|doi:\s*)", "", doi)
+    return doi
+
+
+def normalize_title(title):
+    """Lowercase title with only letters and digits, for duplicate matching."""
+    return re.sub(r"[^a-z0-9]", "", (title or "").lower())
+
+
+def load_existing(output_dir):
+    """Collect DOIs and titles of publications already on the site."""
+    dois, titles = set(), set()
+    if not os.path.isdir(output_dir):
+        return dois, titles
+    for name in os.listdir(output_dir):
+        index = os.path.join(output_dir, name, "index.md")
+        if not os.path.isfile(index):
+            continue
+        with open(index, encoding="utf-8") as f:
+            text = f.read()
+        m = re.search(r"^doi:\s*['\"]?([^'\"\n]*)", text, re.M)
+        if m and normalize_doi(m.group(1)):
+            dois.add(normalize_doi(m.group(1)))
+        m = re.search(r"^title:\s*['\"]?(.*?)['\"]?\s*$", text, re.M)
+        if m and normalize_title(m.group(1)):
+            titles.add(normalize_title(m.group(1)))
+    return dois, titles
+
+
+def parse_date(date_str):
+    """Turn PubMed dates like '2026 Nov 25', '2026 Nov' or '2026' into YYYY-MM-DD."""
+    for fmt in ("%Y %b %d", "%Y %b", "%Y"):
+        try:
+            return datetime.strptime(date_str.strip(), fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+    return f"{date_str[:4]}-01-01"
+
+
+def create_hugo_publication(record, output_dir, existing_dois, existing_titles):
     pmid = record.get("PMID", "unknown")
     title = record.get("TI", "").rstrip(".")
     authors = author_list(record)
     journal = record.get("TA", record.get("JT", ""))
     abstract = record.get("AB", "")
-    doi = record.get("LID", "").replace(" [doi]", "").split(" ")[0] if record.get("LID") else ""
+    doi = get_doi(record)
     pub_types = record.get("PT", [])
 
-    # Parse date — EDAT or DP
+    # Skip papers already on the site (matched by DOI, then by title)
+    if doi and normalize_doi(doi) in existing_dois:
+        print(f"  Skipping (DOI already on site): {title[:70]}")
+        return
+    if normalize_title(title) in existing_titles:
+        print(f"  Skipping (title already on site): {title[:70]}")
+        return
+
+    # Parse date — DP (publication date), e.g. '2026 Nov 25'
     date_str = record.get("DP", record.get("EDAT", "2000"))
     year = date_str[:4]
-    date = f"{year}-01-01"
+    date = parse_date(date_str)
 
     # Folder name: firstauthor-year-firstword
     first_author = sanitize_slug(authors[0].split()[0]) if authors else "unknown"
@@ -106,8 +174,13 @@ def create_hugo_publication(record, output_dir):
     folder_path = os.path.join(output_dir, folder_name)
 
     if os.path.exists(folder_path):
-        print(f"  Skipping (already exists): {folder_name}")
+        print(f"  Skipping (folder already exists): {folder_name}")
         return
+
+    # Remember this paper so the same run does not create it twice
+    if doi:
+        existing_dois.add(normalize_doi(doi))
+    existing_titles.add(normalize_title(title))
 
     os.makedirs(folder_path, exist_ok=True)
 
@@ -160,8 +233,11 @@ def main():
     print(f"\nCreating Hugo publication files in {CONTENT_DIR}/")
     os.makedirs(CONTENT_DIR, exist_ok=True)
 
+    existing_dois, existing_titles = load_existing(CONTENT_DIR)
+    print(f"Found {len(existing_dois)} DOIs and {len(existing_titles)} titles already on the site")
+
     for record in records:
-        create_hugo_publication(record, CONTENT_DIR)
+        create_hugo_publication(record, CONTENT_DIR, existing_dois, existing_titles)
         time.sleep(0.1)  # be polite to NCBI servers
 
     print(f"\nDone. {len(records)} publications processed.")
