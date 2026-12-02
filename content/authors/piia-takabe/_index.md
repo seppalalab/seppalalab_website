@@ -40,15 +40,9 @@ social:
   - icon: envelope
     icon_pack: fas
     link: 'mailto:piia.takabe@tuni.fi'
-  - icon: google-scholar
-    icon_pack: ai
-    link: 'https://scholar.google.com/'
-  - icon: github
-    icon_pack: fab
-    link: 'https://github.com/'
   - icon: linkedin
     icon_pack: fab
-    link: 'https://linkedin.com/'
+    link: 'https://www.linkedin.com/in/piia-takabe-8b791162/'
 
 # Highlight name in author lists
 user_groups:
