@@ -26,6 +26,9 @@ organizations:
 # Short bio (shown below posts and publications)
 
 interests:
+  - Patient-derived cancer models
+  - 3D cell culture
+  - Sample management and processing
 
 education:
   courses:
@@ -45,5 +48,4 @@ user_groups:
 highlight_name: true
 ---
 
-Write a longer bio here (1–3 paragraphs). This is shown on the person's individual profile page.
-This supports **Markdown** formatting.
+I have been working as a laboratory coordinator in Seppälä Lab since year 2022 when lab was established at Tampere University. I coordinate the wet-lab operations and sample management in our Tampere lab. My main tasks in the lab involve managing clinical sample collection, establishing 3D patient-derived tumor organoids (PDTOs), and maintaining the cultures.
